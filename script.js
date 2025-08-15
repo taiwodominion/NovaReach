@@ -26,6 +26,8 @@ document.addEventListener('DOMContentLoaded', function() {
       setTimeout(() => {
         this.textContent = originalText;
       }, 1000);
+
+      localStorage.setItem('cart', JSON.stringify(cart));
     });
   });
 
@@ -93,7 +95,8 @@ document.addEventListener('DOMContentLoaded', function() {
     
     const checkoutBtn = document.querySelector('.checkout-btn');
     checkoutBtn.onclick = function() {
-      window.location.href = "pay.html"; 
+      localStorage.setItem('cart', JSON.stringify(cart));
+      window.location.href = "checkout.html"; 
     };
   }
 
